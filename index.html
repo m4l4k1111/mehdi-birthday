@@ -128,7 +128,7 @@
   </div>
 
   <div class="card" id="successScreen">
-    <h1> Joyeux Anniversaire Mehdi yllh dor 69 🎉</h1>
+    <h1> Joyeux Anniversaire Mehdi sf dor 69 🎂🎉</h1>
     <p>
       3id milad sa3id db rak ghadi wkatchrf
     </p>
@@ -159,34 +159,47 @@
       return audioCtx;
     }
 
+    function speakText(text, pitch = 1.25, rate = 1.05) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.pitch = pitch;
+        utter.rate = rate;
+        utter.volume = 1;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
     // sot "yaaay" mlli kaywrek 3la ayeh n3am alala
     function playYaaySound() {
+      speakText("Yaaay!", 1.35, 1.05);
+
       const ctx = getAudioContext();
       const now = ctx.currentTime;
 
-      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.5];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = "triangle";
-        const startTime = now + idx * 0.065;
-        const duration = idx === notes.length - 1 ? 0.55 : 0.16;
+        osc.type = "sine";
+        const startTime = now + idx * 0.07;
+        const duration = idx === notes.length - 1 ? 0.5 : 0.16;
 
         osc.frequency.setValueAtTime(freq, startTime);
         if (idx === notes.length - 1) {
-          osc.frequency.exponentialRampToValueAtTime(1174.66, startTime + 0.18);
+          osc.frequency.exponentialRampToValueAtTime(1318.5, startTime + 0.2);
         }
 
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.22, startTime + 0.02);
+        gain.gain.setValueAtTime(0.01, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.35, startTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
         osc.connect(gain);
         gain.connect(ctx.destination);
 
         osc.start(startTime);
-        osc.stop(startTime + duration + 0.02);
+        osc.stop(startTime + duration + 0.03);
       });
     }
 
@@ -196,38 +209,33 @@
       const now = ctx.currentTime;
 
       const sadNotes = [
-        { freq: 392.0, start: 0, dur: 0.24 },     // G4
-        { freq: 369.99, start: 0.24, dur: 0.24 },  // F#4
-        { freq: 349.23, start: 0.48, dur: 0.24 },  // F4
-        { freq: 329.63, start: 0.72, dur: 0.55 }   // E4 slide down
+        { freq: 440.0, start: 0, dur: 0.22 },
+        { freq: 392.0, start: 0.22, dur: 0.22 },
+        { freq: 349.23, start: 0.44, dur: 0.22 },
+        { freq: 293.66, start: 0.66, dur: 0.55 }
       ];
 
       sadNotes.forEach((n, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = "sawtooth";
+        osc.type = "triangle";
         const t = now + n.start;
 
         osc.frequency.setValueAtTime(n.freq, t);
         if (idx === sadNotes.length - 1) {
-          osc.frequency.exponentialRampToValueAtTime(246.94, t + n.dur);
+          osc.frequency.exponentialRampToValueAtTime(220.0, t + n.dur);
         }
 
-        const filter = ctx.createBiquadFilter();
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(950, t);
-
-        gain.gain.setValueAtTime(0.001, t);
-        gain.gain.exponentialRampToValueAtTime(0.14, t + 0.025);
+        gain.gain.setValueAtTime(0.01, t);
+        gain.gain.exponentialRampToValueAtTime(0.32, t + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, t + n.dur);
 
-        osc.connect(filter);
-        filter.connect(gain);
+        osc.connect(gain);
         gain.connect(ctx.destination);
 
         osc.start(t);
-        osc.stop(t + n.dur + 0.02);
+        osc.stop(t + n.dur + 0.03);
       });
     }
 
