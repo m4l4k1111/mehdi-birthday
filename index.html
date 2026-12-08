@@ -35,6 +35,29 @@
       transition: all 0.25s ease;
     }
 
+    .face-sticker-wrap {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 18px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 3px solid #111827;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      background: #f3f4f6;
+      transition: transform 0.25s ease;
+    }
+
+    .face-sticker-wrap.pop {
+      transform: scale(1.12) rotate(-4deg);
+    }
+
+    .face-sticker-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     #questionText {
       font-size: 1.4rem;
       font-weight: 700;
@@ -103,21 +126,16 @@
       font-size: 1.1rem;
       color: #374151;
       line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .celebrate-gif {
-      width: 100%;
-      max-width: 220px;
-      border-radius: 16px;
-      margin: 0 auto;
-      display: block;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body>
 
   <div class="card" id="questionCard">
+    <div class="face-sticker-wrap" id="faceStickerWrap">
+      <img id="mehdiFace" src="mehdi.jpeg" alt="Mehdi" />
+    </div>
     <h1 id="questionText">
       a mehdi choukri kola 3am wnta machi bikhir ila makntch ana wmatb9ach tkhli liya vu
     </h1>
@@ -128,11 +146,13 @@
   </div>
 
   <div class="card" id="successScreen">
-    <h1> Joyeux Anniversaire Mehdi sf dor 69 🎂🎉</h1>
+    <div class="face-sticker-wrap">
+      <img src="mehdi.jpeg" alt="Mehdi" />
+    </div>
+    <h1> Joyeux Anniversaire Mehdi sf dor 69🎉</h1>
     <p>
       3id milad sa3id db rak ghadi wkatchrf
     </p>
-    <img class="celebrate-gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Birthday" />
   </div>
 
   <script>
@@ -140,6 +160,7 @@
     const noBtn = document.getElementById("noBtn");
     const questionCard = document.getElementById("questionCard");
     const successScreen = document.getElementById("successScreen");
+    const faceStickerWrap = document.getElementById("faceStickerWrap");
 
     let yesScale = 1;
     let noScale = 1;
@@ -170,7 +191,6 @@
       }
     }
 
-    // sot "yaaay" mlli kaywrek 3la ayeh n3am alala
     function playYaaySound() {
       speakText("Yaaay!", 1.35, 1.05);
 
@@ -203,7 +223,6 @@
       });
     }
 
-    // sot 7azin mlli kaywrek 3la vu
     function playSadSound() {
       const ctx = getAudioContext();
       const now = ctx.currentTime;
@@ -243,11 +262,13 @@
       playSadSound();
       vuClicks++;
 
-      // ayeh n3am alala kaykber bchwiya
+      faceStickerWrap.classList.remove("pop");
+      void faceStickerWrap.offsetWidth;
+      faceStickerWrap.classList.add("pop");
+
       yesScale += 0.16;
       yesBtn.style.transform = `scale(${yesScale})`;
 
-      // vu kayb9a ysghar w y-fade out 7ta kaykhtafi
       noScale = Math.max(0, 1 - vuClicks * 0.25);
       noOpacity = Math.max(0, 1 - vuClicks * 0.25);
 
