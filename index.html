@@ -20,7 +20,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 24px;
       background: #1a1a1a url('https://media.giphy.com/media/13borq72vN64g/giphy.gif') no-repeat center center/cover;
       position: relative;
     }
@@ -36,15 +36,15 @@
     .card {
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      width: 92%;
-      max-width: 450px;
-      padding: 32px 22px;
+      width: 100%;
+      max-width: 480px;
+      padding: 34px 24px;
       border-radius: 28px;
       text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
       transition: all 0.25s ease;
     }
 
@@ -53,7 +53,7 @@
       font-weight: 700;
       color: #222;
       line-height: 1.45;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
       transition: font-size 0.25s ease, line-height 0.25s ease;
       word-wrap: break-word;
     }
@@ -62,9 +62,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
       flex-wrap: wrap;
-      min-height: 50px;
+      min-height: 60px;
     }
 
     button {
@@ -84,6 +84,7 @@
       color: white;
       box-shadow: 0 4px 14px rgba(29, 155, 240, 0.4);
       transform-origin: center center;
+      z-index: 2;
     }
 
     #yesBtn:hover {
@@ -93,7 +94,8 @@
     #noBtn {
       background-color: #e5e7eb;
       color: #222;
-      position: relative;
+      transform-origin: center center;
+      z-index: 3;
     }
 
     #successScreen {
@@ -153,6 +155,7 @@
 
     let textSizeRem = 1.35;
     let yesScale = 1;
+    let noScale = 1;
     let dodgeCount = 0;
 
     const funnyPrompts = [
@@ -162,488 +165,34 @@
       "Ma3endek fin tehreb sf 🥺🎂"
     ];
 
-    function moveNoButton() {
+    function growButtonsAndText() {
       dodgeCount++;
 
-      // Bdel l-text ila kan mazal f la liste
       if (dodgeCount <= funnyPrompts.length) {
         questionText.innerText = funnyPrompts[dodgeCount - 1];
       }
 
-      // Kber l-text kol ma wrek 3la La
-      textSizeRem += 0.25;
+      textSizeRem += 0.22;
       questionText.style.fontSize = textSizeRem + "rem";
 
-      // Kber button "Ah" kol ma wrek 3la La
       yesScale += 0.22;
+      noScale += 0.16;
+
       yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
 
-      // Wsse3 l-card chwiya ila kber l-text bzaf
-      if (dodgeCount >= 3) {
-        questionCard.style.maxWidth = "600px";
+      if (dodgeCount >= 2) {
+        questionCard.style.maxWidth = "640px";
       }
-
-      // Hrek button "La" f blasa random
-      noBtn.style.position = "fixed";
-      const padding = 25;
-      const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
-      const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
-
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
-
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
     }
 
-    noBtn.addEventListener("mouseover", moveNoButton);
-    noBtn.addEventListener("touchstart", (e) => {
+    noBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      moveNoButton();
+      growButtonsAndText();
     });
-    noBtn.addEventListener("click", moveNoButton);
 
     yesBtn.addEventListener("click", () => {
       questionCard.style.display = "none";
-      noBtn.style.display = "none";
-      successScreen.style.display = "block";
-
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
-    });
-  </script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="ar">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehdi Choukri 🥺🎂</title>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      width: 100vw;
-      overflow-x: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: #1a1a1a url('https://media.giphy.com/media/13borq72vN64g/giphy.gif') no-repeat center center/cover;
-      position: relative;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      z-index: 0;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      width: 92%;
-      max-width: 450px;
-      padding: 32px 22px;
-      border-radius: 28px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-      transition: all 0.25s ease;
-    }
-
-    #questionText {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #222;
-      line-height: 1.45;
-      margin-bottom: 26px;
-      transition: font-size 0.25s ease, line-height 0.25s ease;
-      word-wrap: break-word;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      min-height: 50px;
-    }
-
-    button {
-      border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    #yesBtn {
-      background-color: #1d9bf0;
-      color: white;
-      box-shadow: 0 4px 14px rgba(29, 155, 240, 0.4);
-      transform-origin: center center;
-    }
-
-    #yesBtn:hover {
-      background-color: #1a8cd8;
-    }
-
-    #noBtn {
-      background-color: #e5e7eb;
-      color: #222;
-      position: relative;
-    }
-
-    #successScreen {
-      display: none;
-    }
-
-    #successScreen h1 {
-      margin-bottom: 14px;
-      font-size: 1.45rem;
-      color: #222;
-    }
-
-    #successScreen p {
-      font-size: 1.1rem;
-      color: #444;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .celebrate-gif {
-      width: 100%;
-      max-width: 220px;
-      border-radius: 16px;
-      margin: 0 auto;
-      display: block;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Question Card -->
-  <div class="card" id="questionCard">
-    <h1 id="questionText">
-      a Mehdi Choukri kol 3am wnta machi bikhir... tqbel meni had Joyeux Anniversaire bzz mnk
-    </h1>
-    <div class="btn-group">
-      <button id="yesBtn">Ah... 😔❤️</button>
-      <button id="noBtn">La abadan</button>
-    </div>
-  </div>
-
-  <!-- Celebration Card -->
-  <div class="card" id="successScreen">
-    <h1>Chokran! Joyeux Anniversaire Mehdi! 🎂🎉</h1>
-    <p>
-      3id milad sa3id db rak ghadi wkatchrf
-    </p>
-    <img class="celebrate-gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Birthday" />
-  </div>
-
-  <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const questionCard = document.getElementById("questionCard");
-    const successScreen = document.getElementById("successScreen");
-    const questionText = document.getElementById("questionText");
-
-    let textSizeRem = 1.35;
-    let yesScale = 1;
-    let dodgeCount = 0;
-
-    const funnyPrompts = [
-      "Wach bseh? 3afak a Mehdi(sir ha t9awd) 🥺💔",
-      "Matkonch qaseh hakda aw9... 🥺",
-      "Ghir clicki 3la Ah a zbi 🤬❤️",
-      "Ma3endek fin tehreb sf 🥺🎂"
-    ];
-
-    function moveNoButton() {
-      dodgeCount++;
-
-      // Bdel l-text ila kan mazal f la liste
-      if (dodgeCount <= funnyPrompts.length) {
-        questionText.innerText = funnyPrompts[dodgeCount - 1];
-      }
-
-      // Kber l-text kol ma wrek 3la La
-      textSizeRem += 0.25;
-      questionText.style.fontSize = textSizeRem + "rem";
-
-      // Kber button "Ah" kol ma wrek 3la La
-      yesScale += 0.22;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      // Wsse3 l-card chwiya ila kber l-text bzaf
-      if (dodgeCount >= 3) {
-        questionCard.style.maxWidth = "600px";
-      }
-
-      // Hrek button "La" f blasa random
-      noBtn.style.position = "fixed";
-      const padding = 25;
-      const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
-      const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
-
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
-
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
-    }
-
-    noBtn.addEventListener("mouseover", moveNoButton);
-    noBtn.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      moveNoButton();
-    });
-    noBtn.addEventListener("click", moveNoButton);
-
-    yesBtn.addEventListener("click", () => {
-      questionCard.style.display = "none";
-      noBtn.style.display = "none";
-      successScreen.style.display = "block";
-
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
-    });
-  </script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="ar">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mehdi Choukri 🥺🎂</title>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      width: 100vw;
-      overflow-x: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: #1a1a1a url('https://media.giphy.com/media/13borq72vN64g/giphy.gif') no-repeat center center/cover;
-      position: relative;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      z-index: 0;
-    }
-
-    .card {
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      width: 92%;
-      max-width: 450px;
-      padding: 32px 22px;
-      border-radius: 28px;
-      text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
-      transition: all 0.25s ease;
-    }
-
-    #questionText {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #222;
-      line-height: 1.45;
-      margin-bottom: 26px;
-      transition: font-size 0.25s ease, line-height 0.25s ease;
-      word-wrap: break-word;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      min-height: 50px;
-    }
-
-    button {
-      border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    #yesBtn {
-      background-color: #1d9bf0;
-      color: white;
-      box-shadow: 0 4px 14px rgba(29, 155, 240, 0.4);
-      transform-origin: center center;
-    }
-
-    #yesBtn:hover {
-      background-color: #1a8cd8;
-    }
-
-    #noBtn {
-      background-color: #e5e7eb;
-      color: #222;
-      position: relative;
-    }
-
-    #successScreen {
-      display: none;
-    }
-
-    #successScreen h1 {
-      margin-bottom: 14px;
-      font-size: 1.45rem;
-      color: #222;
-    }
-
-    #successScreen p {
-      font-size: 1.1rem;
-      color: #444;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .celebrate-gif {
-      width: 100%;
-      max-width: 220px;
-      border-radius: 16px;
-      margin: 0 auto;
-      display: block;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- Question Card -->
-  <div class="card" id="questionCard">
-    <h1 id="questionText">
-      a Mehdi Choukri kol 3am wnta machi bikhir... tqbel meni had Joyeux Anniversaire bzz mnk
-    </h1>
-    <div class="btn-group">
-      <button id="yesBtn">Ah... 😔❤️</button>
-      <button id="noBtn">La abadan</button>
-    </div>
-  </div>
-
-  <!-- Celebration Card -->
-  <div class="card" id="successScreen">
-    <h1>Chokran! Joyeux Anniversaire Mehdi! 🎂🎉</h1>
-    <p>
-      3id milad sa3id db rak ghadi wkatchrf
-    </p>
-    <img class="celebrate-gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Happy Birthday" />
-  </div>
-
-  <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const questionCard = document.getElementById("questionCard");
-    const successScreen = document.getElementById("successScreen");
-    const questionText = document.getElementById("questionText");
-
-    let textSizeRem = 1.35;
-    let yesScale = 1;
-    let dodgeCount = 0;
-
-    const funnyPrompts = [
-      "Wach bseh? 3afak a Mehdi(sir ha t9awd) 🥺💔",
-      "Matkonch qaseh hakda aw9... 🥺",
-      "Ghir clicki 3la Ah a zbi 🤬❤️",
-      "Ma3endek fin tehreb sf 🥺🎂"
-    ];
-
-    function moveNoButton() {
-      dodgeCount++;
-
-      // Bdel l-text ila kan mazal f la liste
-      if (dodgeCount <= funnyPrompts.length) {
-        questionText.innerText = funnyPrompts[dodgeCount - 1];
-      }
-
-      // Kber l-text kol ma wrek 3la La
-      textSizeRem += 0.25;
-      questionText.style.fontSize = textSizeRem + "rem";
-
-      // Kber button "Ah" kol ma wrek 3la La
-      yesScale += 0.22;
-      yesBtn.style.transform = `scale(${yesScale})`;
-
-      // Wsse3 l-card chwiya ila kber l-text bzaf
-      if (dodgeCount >= 3) {
-        questionCard.style.maxWidth = "600px";
-      }
-
-      // Hrek button "La" f blasa random
-      noBtn.style.position = "fixed";
-      const padding = 25;
-      const maxX = Math.max(padding, window.innerWidth - noBtn.offsetWidth - padding);
-      const maxY = Math.max(padding, window.innerHeight - noBtn.offsetHeight - padding);
-
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
-
-      noBtn.style.left = randomX + "px";
-      noBtn.style.top = randomY + "px";
-    }
-
-    noBtn.addEventListener("mouseover", moveNoButton);
-    noBtn.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      moveNoButton();
-    });
-    noBtn.addEventListener("click", moveNoButton);
-
-    yesBtn.addEventListener("click", () => {
-      questionCard.style.display = "none";
-      noBtn.style.display = "none";
       successScreen.style.display = "block";
 
       confetti({
