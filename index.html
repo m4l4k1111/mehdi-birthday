@@ -19,40 +19,28 @@
       overflow-x: hidden;
       display: block;
       padding: 24px;
-      background: #1a1a1a url('https://media.giphy.com/media/13borq72vN64g/giphy.gif') no-repeat center center/cover;
-      position: relative;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      z-index: 0;
+      background-color: #09090b;
+      color: #111;
     }
 
     .card {
-      position: relative;
-      z-index: 1;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #ffffff;
       width: 100%;
       max-width: 480px;
-      margin: 6vh auto;
-      padding: 34px 24px;
+      margin: 8vh auto;
+      padding: 36px 24px;
       border-radius: 28px;
       text-align: center;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
       transition: all 0.25s ease;
     }
 
     #questionText {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
-      color: #222;
-      line-height: 1.45;
-      margin-bottom: 28px;
+      color: #111827;
+      line-height: 1.5;
+      margin-bottom: 30px;
       transition: font-size 0.25s ease, line-height 0.25s ease;
       word-wrap: break-word;
     }
@@ -63,38 +51,42 @@
       align-items: center;
       gap: 18px;
       flex-wrap: wrap;
-      min-height: 60px;
+      min-height: 64px;
     }
 
     button {
       border: none;
-      padding: 12px 24px;
-      font-size: 1rem;
+      padding: 12px 26px;
+      font-size: 1.05rem;
       font-weight: 700;
       border-radius: 50px;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.2s ease;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
     #yesBtn {
-      background-color: #1d9bf0;
-      color: white;
-      box-shadow: 0 4px 14px rgba(29, 155, 240, 0.4);
+      background-color: #111827;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.25);
       transform-origin: center center;
       z-index: 2;
     }
 
     #yesBtn:hover {
-      background-color: #1a8cd8;
+      background-color: #000000;
     }
 
     #noBtn {
       background-color: #e5e7eb;
-      color: #222;
+      color: #111827;
       transform-origin: center center;
-      z-index: 3;
+      z-index: 1;
+    }
+
+    #noBtn:hover {
+      background-color: #d1d5db;
     }
 
     #successScreen {
@@ -103,13 +95,13 @@
 
     #successScreen h1 {
       margin-bottom: 14px;
-      font-size: 1.45rem;
-      color: #222;
+      font-size: 1.5rem;
+      color: #111827;
     }
 
     #successScreen p {
       font-size: 1.1rem;
-      color: #444;
+      color: #374151;
       line-height: 1.6;
       margin-bottom: 20px;
     }
@@ -127,11 +119,11 @@
 
   <div class="card" id="questionCard">
     <h1 id="questionText">
-      a Mehdi Choukri kol 3am wnta machi bikhir... tqbel meni had Joyeux Anniversaire bzz mnk
+      matb9ach tkhlini vu ok?
     </h1>
     <div class="btn-group">
-      <button id="yesBtn">Ah... 😔❤️</button>
-      <button id="noBtn">La abadan</button>
+      <button id="yesBtn">ok</button>
+      <button id="noBtn">vu</button>
     </div>
   </div>
 
@@ -150,42 +142,35 @@
     const successScreen = document.getElementById("successScreen");
     const questionText = document.getElementById("questionText");
 
-    let textSizeRem = 1.35;
     let yesScale = 1;
     let noScale = 1;
-    let dodgeCount = 0;
+    let noOpacity = 1;
+    let vuClicks = 0;
 
-    const funnyPrompts = [
-      "Wach bseh? 3afak a Mehdi(sir ha t9awd) 🥺💔",
-      "Matkonch qaseh hakda aw9... 🥺",
-      "Ghir clicki 3la Ah a zbi 🤬❤️",
-      "Ma3endek fin tehreb sf 🥺🎂"
-    ];
+    function handleVuClick() {
+      vuClicks++;
 
-    function growButtonsAndText() {
-      dodgeCount++;
-
-      if (dodgeCount <= funnyPrompts.length) {
-        questionText.innerText = funnyPrompts[dodgeCount - 1];
-      }
-
-      textSizeRem += 0.22;
-      questionText.style.fontSize = textSizeRem + "rem";
-
-      yesScale += 0.22;
-      noScale += 0.16;
-
+      // ok kaykber bchwiya
+      yesScale += 0.16;
       yesBtn.style.transform = `scale(${yesScale})`;
-      noBtn.style.transform = `scale(${noScale})`;
 
-      if (dodgeCount >= 2) {
-        questionCard.style.maxWidth = "640px";
+      // vu kayb9a ysghar w y-fade out 7ta kaykhtafi
+      noScale = Math.max(0, 1 - vuClicks * 0.25);
+      noOpacity = Math.max(0, 1 - vuClicks * 0.25);
+
+      noBtn.style.transform = `scale(${noScale})`;
+      noBtn.style.opacity = noOpacity;
+
+      if (noScale <= 0.05 || noOpacity <= 0.05) {
+        noBtn.style.opacity = "0";
+        noBtn.style.pointerEvents = "none";
+        noBtn.style.display = "none";
       }
     }
 
     noBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      growButtonsAndText();
+      handleVuClick();
     });
 
     yesBtn.addEventListener("click", () => {
