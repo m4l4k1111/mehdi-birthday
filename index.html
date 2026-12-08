@@ -119,10 +119,10 @@
 
   <div class="card" id="questionCard">
     <h1 id="questionText">
-      matb9ach tkhlini vu ok?
+      a mehdi choukri kola 3am wnta machi bikhir ila makntch ana wmatb9ach tkhli liya vu
     </h1>
     <div class="btn-group">
-      <button id="yesBtn">ok</button>
+      <button id="yesBtn">ayeh n3am alala</button>
       <button id="noBtn">vu</button>
     </div>
   </div>
@@ -140,7 +140,6 @@
     const noBtn = document.getElementById("noBtn");
     const questionCard = document.getElementById("questionCard");
     const successScreen = document.getElementById("successScreen");
-    const questionText = document.getElementById("questionText");
 
     let yesScale = 1;
     let noScale = 1;
@@ -150,7 +149,7 @@
     function handleVuClick() {
       vuClicks++;
 
-      // ok kaykber bchwiya
+      // ayeh n3am alala kaykber bchwiya
       yesScale += 0.16;
       yesBtn.style.transform = `scale(${yesScale})`;
 
